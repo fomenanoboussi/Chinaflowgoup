@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-navy: #0f172a;
+  --color-brand-whatsapp: #25D366;
+  --color-paper: #f8fafc;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-brand-navy bg-paper selection:bg-brand-whatsapp/30;
+  }
+}
+
+@layer utilities {
+  .glass-nav {
+    @apply backdrop-blur-xl bg-white/60 border-b border-white/20;
+  }
+
+  .text-display {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  .card-premium {
+    @apply bg-white p-8 rounded-3xl border border-slate-100 transition-all duration-500 hover:shadow-2xl hover:shadow-brand-navy/5 hover:-translate-y-2;
+  }
+
+  .btn-primary {
+    @apply bg-brand-whatsapp text-white px-8 py-4 rounded-3xl font-bold flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-brand-whatsapp/20;
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-3xl font-bold transition-all hover:bg-white/20;
+  }
+
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest;
+  }
+}
